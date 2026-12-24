@@ -1,0 +1,22 @@
+name: Publier sur Instagram
+on:
+  schedule:
+    - cron: "7,37 7-21 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: instagram-${{ github.event_name }}
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      IG_TOKEN_MINOU: ${{ secrets.IG_TOKEN_MINOU }}
+      IG_TOKEN_TOUTOU: ${{ secrets.IG_TOKEN_TOUTOU }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - run: |
+          curl -sSfL -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github.raw" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/contents/publier_insta.py" -o p.py
+          python3 p.py ${{ github.event_name == 'workflow_dispatch' && '--verifier' || '' }}
