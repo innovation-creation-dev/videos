@@ -15,6 +15,9 @@ jobs:
       GITHUB_TOKEN: ${{ github.token }}
       IG_TOKEN_MINOU: ${{ secrets.IG_TOKEN_MINOU }}
       IG_TOKEN_TOUTOU: ${{ secrets.IG_TOKEN_TOUTOU }}
+      IG_TOKEN_MUSIQUE: ${{ secrets.IG_TOKEN_DERRIERE_TUBE }}
+      IG_TOKEN_ROBLOX: ${{ secrets.IG_TOKEN_VILLE_BIZARRE }}
+      IG_TOKEN_MARQUES: ${{ secrets.IG_TOKEN_DOSSIER_ROUGE }}
       PYTHONUNBUFFERED: "1"
     steps:
       - run: |
